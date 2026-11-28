@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+import { t, site, href, type Lang, type PageKey } from '../i18n';
+import Cta from '../components/Cta.astro';
+
+interface Props {
+  lang: Lang;
+  page: PageKey | 'post';
+  title?: string;
+  description?: string;
+  altPath?: string; // the same page in the other language
+  cta?: boolean;
+}
+const { lang, page, title, description, altPath, cta = true } = Astro.props;
+const c = t(lang);
+const other: Lang = lang === 'ko' ? 'en' : 'ko';
+const otherPath = altPath ?? href(other, page === 'post' ? 'insights' : page);
+const pageTitle = title ? `${title} | SY Insights` : c.meta.title;
+const desc = description ?? c.meta.description;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const koPath = lang === 'ko' ? Astro.url.pathname : otherPath;
+const enPath = lang === 'en' ? Astro.url.pathname : otherPath;
+const navKeys = ['services', 'how', 'about', 'insights'] as const;
+const current = (k: string) => (k === page || (page === 'post' && k === 'insights') ? 'page' : undefined);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="ko" href={new URL(koPath, Astro.site).href} />
+  <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site).href} />
+  <link rel="alternate" hreflang="x-default" href={new URL(koPath, Astro.site).href} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SY Insights" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/images/og-image.jpg', Astro.site).href} />
+  <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {site.google_verification && <meta name="google-site-verification" content={site.google_verification} />}
+  {site.naver_verification && <meta name="naver-site-verification" content={site.naver_verification} />}
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip" href="#main">{c.ui.skip}</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href={href(lang, 'home')}>
+        <img src="/images/logo-dark.png" alt="" width="40" height="38" />
+        <span>SY Insights</span>
+      </a>
+      <nav class="nav" aria-label={lang === 'ko' ? '주 메뉴' : 'Main menu'}>
+        {navKeys.map((k) => <a href={href(lang, k)} aria-current={current(k)}>{c.nav[k]}</a>)}
+        <a class="lang" href={otherPath} hreflang={other} lang={other}>{c.ui.lang_label}</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href={href(lang, 'contact')}>{c.ui.contact_button}</a>
+        <details class="mnav">
+          <summary aria-label={c.ui.menu}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+            {c.ui.menu}
+          </summary>
+          <div class="panel">
+            {navKeys.map((k) => <a href={href(lang, k)} aria-current={current(k)}>{c.nav[k]}</a>)}
+            <a href={href(lang, 'contact')} aria-current={current('contact')}>{c.nav.contact}</a>
+            <hr />
+            <a href={otherPath} hreflang={other} lang={other}>{c.ui.lang_label}</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  {cta && <Cta lang={lang} />}
+
+  <footer class="site-footer">
+    <div class="wrap bar">
+      <div class="left">
+        <img src="/images/logo-light.png" alt="" width="32" height="30" />
+        <span>© {new Date().getFullYear()} SY Insights. Frisco, Texas.</span>
+      </div>
+      <nav aria-label={lang === 'ko' ? '하단 메뉴' : 'Footer menu'}>
+        {navKeys.map((k) => <a href={href(lang, k)}>{c.nav[k]}</a>)}
+        <a href={href(lang, 'contact')}>{c.nav.contact}</a>
+        <a href={otherPath} hreflang={other} lang={other}>{c.ui.lang_label}</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

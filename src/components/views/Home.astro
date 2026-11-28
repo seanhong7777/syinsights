@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, href, type Lang } from '../../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang);
+const h = c.home;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base lang={lang} page="home">
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="eyebrow">{h.hero.eyebrow}</p>
+        <h1>{h.hero.title}</h1>
+        <p class="lead">{h.hero.lead}</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href={href(lang, 'contact')}>{h.hero.cta_primary}</a>
+          <a class="btn btn-ghost" href={href(lang, 'how')}>{h.hero.cta_secondary}</a>
+        </div>
+      </div>
+      <div class="visual">
+        <img src="/images/hero-usflag.jpg" alt={h.hero.image_alt} width="1600" height="1392" fetchpriority="high" />
+        <div class="card" aria-hidden="true">
+          <div class="label"><span>{h.hero.card_label}</span><span>SAMPLE</span></div>
+          <p class="title">{h.hero.card_title}</p>
+          <p class="note">{h.hero.card_note}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-h">
+    <div class="wrap stack">
+      <div class="sec-head"><p class="kicker">{h.why.kicker}</p><h2 id="why-h">{h.why.title}</h2></div>
+      <div class="g3">
+        {h.why.items.map((it: any, i: number) => (
+          <div class="why-card"><p class="num">{pad(i)}</p><h3>{it.title}</h3><p>{it.body}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="svc-h">
+    <div class="wrap stack" style="gap:40px">
+      <div class="sec-head"><p class="kicker">{h.services.kicker}</p><h2 id="svc-h">{h.services.title}</h2></div>
+      <img class="banner" src="/images/meeting.jpg" alt={h.services.image_alt} width="1600" height="640" loading="lazy" />
+      <div class="svc-grid">
+        {c.methods.map((m: any) => (
+          <div class="svc"><h3>{m.name}{m.tag && <small>{m.tag}</small>}</h3><p>{m.body}</p></div>
+        ))}
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <p class="note">{h.services.note}</p>
+        <a class="textlink" href={href(lang, 'services')}>{h.services.link}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="proc-h">
+    <div class="wrap stack">
+      <div class="sec-head"><p class="kicker">{h.process.kicker}</p><h2 id="proc-h">{h.process.title}</h2></div>
+      <ol class="steps">
+        {c.steps.map((s: any, i: number) => (
+          <li class={i === 3 ? 'hl' : undefined}><span class="n">STEP {pad(i)}</span><strong>{s.title}</strong><span class="d">{s.body}</span></li>
+        ))}
+      </ol>
+      <a class="textlink" href={href(lang, 'how')}>{h.process.link}</a>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="del-h">
+    <div class="wrap stack">
+      <div class="sec-head"><p class="kicker">{h.deliverables.kicker}</p><h2 id="del-h">{h.deliverables.title}</h2></div>
+      <div class="g3">
+        {h.deliverables.items.map((d: any) => (
+          <div class="deliv"><img src={d.image} alt={d.alt} width="1600" height="1066" loading="lazy" /><h3>{d.title}</h3><p>{d.body}</p></div>
+        ))}
+      </div>
+      <a class="textlink" href={href(lang, 'contact')}>{h.deliverables.link}</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-h">
+    <div class="wrap g2">
+      <div class="sec-head" style="align-self:start"><p class="kicker">{h.faq.kicker}</p><h2 id="faq-h">{h.faq.title}</h2></div>
+      <div class="faq">
+        {h.faq.items.map((f: any) => (
+          <details><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

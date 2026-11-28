@@ -1,0 +1,240 @@
+# ─────────────────────────────────────────────
+# SY Insights website — English copy
+# Edit the text inside the quotes; the site updates to match.
+# Do not change the indentation (leading spaces).
+# ─────────────────────────────────────────────
+
+meta:
+  title: "SY Insights | U.S. Qualitative Research for Korean Teams"
+  description: "SY Insights runs fast, cost-effective qualitative research in the U.S. for Korean companies and research agencies, and delivers rapid topline insight reports."
+
+ui:
+  menu: "Menu"
+  contact_button: "Start a project"
+  skip: "Skip to content"
+  lang_label: "한국어"
+  read_more: "Read more"
+  back_to_list: "← All insights"
+  footer_tagline: "U.S. Qualitative Research for Korean Teams"
+
+nav:
+  services: "Services"
+  how: "How We Work"
+  about: "About"
+  insights: "Insights"
+  contact: "Contact"
+
+home:
+  hero:
+    eyebrow: "U.S. Qualitative Research for Korean Teams"
+    title: "Hear real American consumers,\nfaster and for less."
+    lead: "SY Insights runs on-the-ground qualitative research in the U.S. for Korean companies and research agencies. We plan with you in Korean, run the fieldwork locally, and deliver rapid insight reports."
+    cta_primary: "Start a project"
+    cta_secondary: "See how we work"
+    image_alt: "American flag on a high-rise building"
+    card_label: "TOPLINE REPORT"
+    card_title: "U.S. consumer response study\nRapid insight report"
+    card_note: "Key findings delivered right after fieldwork"
+  why:
+    kicker: "01 · Why SY Insights"
+    title: "U.S. qualitative research, done differently"
+    items:
+      - title: "Fast"
+        body: "Shorter lead time from briefing to fieldwork. Daily reports during fieldwork, and a rapid insight report as soon as it ends."
+      - title: "Cost-effective"
+        body: "A lean operating model compared with global agencies, so the budget goes where the research needs it."
+      - title: "Korean, end to end"
+        body: "Planning, live interpretation, daily reports and the final report, all available in Korean, on Korean business hours."
+  services:
+    kicker: "02 · Services"
+    title: "Services built around qualitative research"
+    image_alt: "A team discussing data on a screen in a meeting room"
+    note: "Formats: in-person (mirror room) · online video interviews · in-home and in-store"
+    link: "Explore our services →"
+  process:
+    kicker: "03 · How We Work"
+    title: "Five steps from briefing to report"
+    link: "See the full process →"
+  deliverables:
+    kicker: "04 · Deliverables"
+    title: "What you receive"
+    link: "Request a sample report →"
+    items:
+      - title: "Daily reports"
+        body: "Each day of fieldwork, we share the key findings and any adjustments for the next day."
+        image: "/images/report-table.jpg"
+        alt: "Report materials on a meeting table"
+      - title: "Rapid insight report"
+        body: "A short summary of the key implications, ready for decision-making."
+        image: "/images/report-clipboard.jpg"
+        alt: "People reviewing a report with charts"
+      - title: "Transcripts and video highlights"
+        body: "English transcripts with Korean translation, plus edited clips of key moments."
+        image: "/images/interview-bw.jpg"
+        alt: "A person reviewing a document with a pen"
+  faq:
+    kicker: "05 · FAQ"
+    title: "Frequently asked questions"
+    items:
+      - q: "How long does a project take?"
+        a: "It depends on the method and the participant criteria. After the briefing, we send a schedule with the fieldwork start date and report delivery dates."
+      - q: "How is pricing determined?"
+        a: "We quote based on the method, number of participants, recruiting difficulty, location and interpretation needs."
+      - q: "Where in the U.S. do you work?"
+        a: "Online video interviews cover the entire U.S. For in-person research, contact us and we will confirm the cities that fit your criteria."
+      - q: "Can our team in Korea observe?"
+        a: "Yes. You can observe remotely with live interpretation, or in person from a mirror room on site."
+      - q: "Do you partner with research agencies?"
+        a: "Yes. We run U.S. fieldwork and moderation for Korean research agencies and can deliver in your agency's format."
+
+methods:
+  - name: "In-depth interviews"
+    tag: "IDI"
+    body: "One-on-one conversations that uncover purchase motivations and context of use."
+    when: "When you need depth on decision journeys, brand perception or sensitive topics"
+    output: "Per-interview summaries, key quotes, implications"
+  - name: "Focus groups"
+    tag: "FGD"
+    body: "Group discussions that compare reactions and capture the language consumers use."
+    when: "When you want to compare several consumers' reactions in one session"
+    output: "Group summaries, reaction comparison, video highlights"
+  - name: "In-home visits and shop-alongs"
+    tag: ""
+    body: "Observe how people actually use and buy, at home and in store."
+    when: "When you need to see real behavior that people don't put into words"
+    output: "Observation notes, photos and video, behavior patterns"
+  - name: "Concept and package testing"
+    tag: ""
+    body: "Validate concepts, messages and packaging before launch."
+    when: "When you need to know which option will work before a U.S. launch"
+    output: "Comparison by option, improvement points"
+  - name: "Usability testing"
+    tag: ""
+    body: "Find where people get stuck using an app, website or product."
+    when: "When you need to see how American users actually use your product"
+    output: "Issues by task, screen-recording highlights, recommendations"
+  - name: "Quick surveys"
+    tag: "Supporting"
+    body: "Quickly size the hypotheses that come out of qualitative work."
+    when: "When you want to check qualitative findings with a broader sample"
+    output: "Results tables for key questions, summary"
+
+steps:
+  - title: "Briefing"
+    body: "We confirm objectives, participants and timeline in a video call, in Korean."
+    client: "Share objectives and background materials"
+    us: "Propose research design, quote and schedule"
+  - title: "Design and recruiting"
+    body: "We write the discussion guide and recruit participants in the U.S."
+    client: "Review the guide and participant criteria"
+    us: "Discussion guide (Korean and English), screener, local recruiting"
+  - title: "Fieldwork and daily reports"
+    body: "We run the sessions and share key findings every day. Observe with live interpretation."
+    client: "Observe remotely or on site, send follow-up questions"
+    us: "Moderation, live interpretation, daily reports"
+  - title: "Rapid insight report"
+    body: "Right after fieldwork, we summarize the key implications."
+    client: "Share internally, raise follow-up questions"
+    us: "Short report of key findings and implications"
+  - title: "Final report"
+    body: "Detailed analysis, key quotes and video highlights."
+    client: "Join the debrief meeting"
+    us: "Final report, transcripts, video highlights and debrief"
+
+services_page:
+  title: "Services"
+  lead: "We focus on qualitative research that meets American consumers face to face. We combine methods and formats to fit your objectives."
+  when_label: "Best for"
+  output_label: "Deliverables"
+  modes_title: "Formats"
+  modes:
+    - title: "In-person (mirror room)"
+      body: "Sessions in a local facility, with observation from the mirror room."
+    - title: "Online video interviews"
+      body: "Reach participants anywhere in the U.S. quickly, and observe live from Korea."
+    - title: "In-home and in-store"
+      body: "Visit participants at home or in store to observe real use and shopping."
+  survey_note: "Quick surveys are offered as a supporting service to validate qualitative findings."
+
+how_page:
+  title: "How We Work"
+  lead: "Every project runs in five steps, from briefing to final report. We communicate in Korean at every step and share progress daily during fieldwork."
+  client_label: "Your team"
+  us_label: "SY Insights"
+  observe_title: "Observing from Korea"
+  observe_items:
+    - title: "Remote viewing with live interpretation"
+      body: "Watch the session and hear the interpreter at the same time, from Korea."
+    - title: "Mirror room on site"
+      body: "Observe in person from the mirror room at the U.S. facility."
+    - title: "Questions in real time"
+      body: "Send questions while you watch, and the moderator works them into the session."
+  reports_title: "Two reports"
+  reports:
+    - title: "Rapid insight report"
+      when: "Right after fieldwork"
+      body: "Only the key findings and implications you need to decide, ready to share internally."
+    - title: "Final report"
+      when: "After full analysis"
+      body: "Detailed analysis, key quotes in English and Korean, video highlights and transcripts."
+
+about_page:
+  title: "About"
+  lead: "SY Insights is a research company based in Frisco, Texas, founded to help Korean companies succeed in the U.S. market."
+  story_title: "What we do"
+  story:
+    - "Winning in the U.S. means meeting American consumers and understanding what they say and do. For a team in Korea, running research in the U.S. comes with real barriers: cost, time zones and language."
+    - "SY Insights bridges that gap. We run U.S. qualitative research for Korean companies and research agencies, from planning to reporting in Korean, and deliver the insights you need, fast."
+  founder:
+    name: ""
+    role: ""
+    bio: ""
+  values_title: "How we work"
+  values:
+    - title: "On the ground"
+      body: "We meet American consumers directly with our local field partners, and we own the execution."
+    - title: "In Korean, all the way"
+      body: "From planning to interpretation to reporting, in a language your team can use right away."
+    - title: "Fast and lean"
+      body: "A streamlined model that saves you time and budget."
+  industries_title: "Industries"
+  industries:
+    - "Consumer goods"
+    - "Retail"
+    - "Technology"
+    - "Healthcare"
+    - "Finance"
+  office_title: "Office"
+
+insights_page:
+  title: "Insights"
+  lead: "Short notes on American consumers and qualitative research in the U.S. market."
+  empty: "New posts are coming soon."
+
+contact_page:
+  title: "Contact"
+  lead: "Tell us your objectives and preferred timeline, and we will send you a quote and schedule."
+  form:
+    company: "Company"
+    name: "Your name"
+    email: "Email"
+    phone: "Phone (optional)"
+    type: "You are"
+    type_options:
+      - "A company (marketing, product, international business)"
+      - "A research agency"
+      - "Other"
+    method: "Preferred method (optional)"
+    method_placeholder: "e.g., 10 in-depth interviews, 2 focus groups"
+    timeline: "Preferred timeline (optional)"
+    timeline_placeholder: "e.g., fieldwork in March, report in early April"
+    message: "Message"
+    submit: "Send inquiry"
+    note: "Sending opens your email app with your message addressed to contact@syinsights.com."
+    success: "Thank you. We will get back to you shortly."
+  info_title: "Contact details"
+
+cta:
+  title: "Planning research in the U.S.?\nLet's start with your timeline."
+  body: "Tell us your objectives and preferred timeline, and we will send you a quote and schedule."
+  button: "Start a project"

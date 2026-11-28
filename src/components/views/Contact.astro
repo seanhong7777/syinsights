@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, site, type Lang } from '../../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang);
+const p = c.contact_page;
+const f = p.form;
+const endpoint = site.form_endpoint || '';
+---
+<Base lang={lang} page="contact" title={p.title} description={p.lead} cta={false}>
+  <section class="page-hero">
+    <div class="wrap"><h1>{p.title}</h1><p>{p.lead}</p></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap g2 contact-grid">
+      <form class="form" id="contact-form" data-endpoint={endpoint} data-email={site.email} data-success={f.success} method="post" action={endpoint || `mailto:${site.email}`}>
+        <div class="field"><label for="company">{f.company}</label><input id="company" name="company" autocomplete="organization" required /></div>
+        <div class="field"><label for="name">{f.name}</label><input id="name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="email">{f.email}</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="phone">{f.phone}</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+        <div class="field full"><label for="type">{f.type}</label>
+          <select id="type" name="type">{f.type_options.map((o: string) => <option>{o}</option>)}</select>
+        </div>
+        <div class="field"><label for="method">{f.method}</label><input id="method" name="method" placeholder={f.method_placeholder} /></div>
+        <div class="field"><label for="timeline">{f.timeline}</label><input id="timeline" name="timeline" placeholder={f.timeline_placeholder} /></div>
+        <div class="field full"><label for="message">{f.message}</label><textarea id="message" name="message" required></textarea></div>
+        <div class="field full"><button class="btn btn-primary" type="submit" style="align-self:flex-start">{f.submit}</button></div>
+        {!endpoint && <p class="hint">{f.note}</p>}
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="stack" style="gap:24px">
+        <div class="sec-head"><h2 style="font-size:24px">{p.info_title}</h2></div>
+        <div class="info-list">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={`tel:${site.phone_link}`}>{site.phone}</a>
+          <span>{site.address}</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('form-status')!;
+      const data = new FormData(form);
+      const endpoint = form.dataset.endpoint;
+      if (endpoint) {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (res.ok) { form.reset(); status.textContent = form.dataset.success || ''; }
+        else { status.textContent = 'Error. Please email ' + form.dataset.email; }
+        return;
+      }
+      const labels: Record<string, string> = {};
+      form.querySelectorAll('label').forEach((l) => { labels[l.htmlFor] = l.textContent || l.htmlFor; });
+      let body = '';
+      data.forEach((v, k) => { if (String(v).trim()) body += `${labels[k] || k}: ${v}\n`; });
+      const subject = `[SY Insights] ${data.get('company') || ''} - ${data.get('name') || ''}`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</Base>

@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, type Lang } from '../../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang);
+const p = c.services_page;
+---
+<Base lang={lang} page="services" title={p.title} description={p.lead}>
+  <section class="page-hero">
+    <div class="wrap"><h1>{p.title}</h1><p>{p.lead}</p></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {c.methods.map((m: any) => (
+        <article class="method">
+          <h3>{m.name}{m.tag && <small>{m.tag}</small>}</h3>
+          <div>
+            <p class="lead">{m.body}</p>
+            <dl>
+              <dt>{p.when_label}</dt><dd>{m.when}</dd>
+              <dt>{p.output_label}</dt><dd>{m.output}</dd>
+            </dl>
+          </div>
+        </article>
+      ))}
+      <p class="note" style="margin-top:24px">{p.survey_note}</p>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="modes-h">
+    <div class="wrap stack">
+      <div class="sec-head"><h2 id="modes-h">{p.modes_title}</h2></div>
+      <div class="g3">
+        {p.modes.map((m: any) => (
+          <div class="box"><h3>{m.title}</h3><p class="body">{m.body}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

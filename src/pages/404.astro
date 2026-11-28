@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../i18n';
+---
+<Base lang="ko" page="home" title="페이지를 찾을 수 없음 · Page not found" cta={false}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p>Page not found. 주소가 바뀌었거나 삭제된 페이지입니다.</p>
+      <p style="margin-top:28px;display:flex;gap:16px;flex-wrap:wrap">
+        <a class="btn btn-primary" href={href('ko', 'home')}>홈으로</a>
+        <a class="btn btn-ghost" href={href('en', 'home')}>English home</a>
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, type Lang } from '../../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang);
+const p = c.how_page;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base lang={lang} page="how" title={p.title} description={p.lead}>
+  <section class="page-hero">
+    <div class="wrap"><h1>{p.title}</h1><p>{p.lead}</p></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap table-scroll">
+      <table class="roles">
+        <thead><tr><th scope="col">STEP</th><th scope="col">{p.client_label}</th><th scope="col">{p.us_label}</th></tr></thead>
+        <tbody>
+          {c.steps.map((s: any, i: number) => (
+            <tr>
+              <th scope="row"><span>STEP {pad(i)}</span>{s.title}</th>
+              <td>{s.client}</td>
+              <td>{s.us}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="obs-h">
+    <div class="wrap stack">
+      <div class="sec-head"><h2 id="obs-h">{p.observe_title}</h2></div>
+      <div class="g3">
+        {p.observe_items.map((o: any) => (
+          <div class="box"><h3>{o.title}</h3><p class="body">{o.body}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="rep-h">
+    <div class="wrap stack">
+      <div class="sec-head"><h2 id="rep-h">{p.reports_title}</h2></div>
+      <div class="g2" style="gap:32px">
+        {p.reports.map((r: any, i: number) => (
+          <div class="box" style={i === 0 ? 'border-top:4px solid var(--accent)' : 'border-top:4px solid var(--ink)'}>
+            <p class="tag">{r.when}</p><h3>{r.title}</h3><p class="body">{r.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

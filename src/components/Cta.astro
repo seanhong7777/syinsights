@@ -1,0 +1,19 @@
+---
+import { t, site, href, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang);
+---
+<section class="cta section" aria-labelledby="cta-h">
+  <div class="wrap g2">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h2 id="cta-h">{c.cta.title}</h2>
+      <p>{c.cta.body}</p>
+      <a class="btn btn-primary" href={href(lang, 'contact')} style="align-self:flex-start">{c.cta.button}</a>
+    </div>
+    <div class="info">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={`tel:${site.phone_link}`}>{site.phone}</a>
+      <span>{site.address}</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, site, type Lang } from '../../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang);
+const p = c.about_page;
+const f = p.founder ?? {};
+---
+<Base lang={lang} page="about" title={p.title} description={p.lead}>
+  <section class="page-hero">
+    <div class="wrap"><h1>{p.title}</h1><p>{p.lead}</p></div>
+  </section>
+
+  <section class="section" aria-labelledby="story-h">
+    <div class="wrap g2">
+      <div class="sec-head" style="align-self:start"><h2 id="story-h">{p.story_title}</h2></div>
+      <div class="prose-block">{p.story.map((s: string) => <p>{s}</p>)}</div>
+    </div>
+  </section>
+
+  {f.name && (
+    <section class="section soft" aria-labelledby="founder-h">
+      <div class="wrap g2">
+        <div class="sec-head" style="align-self:start"><h2 id="founder-h">{f.name}</h2><p class="kicker">{f.role}</p></div>
+        <div class="prose-block"><p>{f.bio}</p></div>
+      </div>
+    </section>
+  )}
+
+  <section class={f.name ? 'section' : 'section soft'} aria-labelledby="values-h">
+    <div class="wrap stack">
+      <div class="sec-head"><h2 id="values-h">{p.values_title}</h2></div>
+      <div class="g3">
+        {p.values.map((v: any, i: number) => (
+          <div class="why-card"><p class="num">{String(i + 1).padStart(2, '0')}</p><h3>{v.title}</h3><p>{v.body}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ind-h">
+    <div class="wrap g2">
+      <div class="stack" style="gap:24px">
+        <div class="sec-head"><h2 id="ind-h">{p.industries_title}</h2></div>
+        <ul class="chips">{p.industries.map((s: string) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="stack" style="gap:24px">
+        <div class="sec-head"><h2>{p.office_title}</h2></div>
+        <div class="info-list">
+          <span>{site.address}</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={`tel:${site.phone_link}`}>{site.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+# ─────────────────────────────────────────────
+# 회사 공통 정보 (국문·영문 공통)
+# ─────────────────────────────────────────────
+name: "SY Insights"
+email: "contact@syinsights.com"
+phone: "+1 (214) 892-7968"
+phone_link: "+12148927968"
+address: "11900 Research Rd, Frisco, TX 75033"
+
+# 문의 양식 전송 주소 (선택)
+# 비워 두면 '보내기' 시 메일 프로그램이 열립니다.
+# Formspree 같은 양식 서비스를 쓰면 그 주소를 넣으세요. 예: "https://formspree.io/f/xxxxxxx"
+form_endpoint: ""
+
+# 검색엔진 사이트 인증 (기존 사이트에서 옮겨 옴 — 지우지 마세요)
+google_verification: "_OXQgNbxrTtXjopqAY3uYnmvpo4uXDPwfwvLX0FcjRY"
+naver_verification: "7b1ca7df38fd6d729cb31705dc190ad11dfc7d30"

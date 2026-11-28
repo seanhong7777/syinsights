@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, href, getPosts, formatDate, type Lang } from '../../i18n';
+const { lang, post } = Astro.props as { lang: Lang; post: any };
+const c = t(lang);
+const other: Lang = lang === 'ko' ? 'en' : 'ko';
+const twin = getPosts(other).find((p: any) => p.slug === post.slug);
+const altPath = twin ? href(other, `insights/${post.slug}`) : href(other, 'insights');
+const { Content } = post;
+---
+<Base lang={lang} page="post" title={post.title} description={post.summary} altPath={altPath}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p style="margin:0 0 16px;font-size:14px"><a href={href(lang, 'insights')} style="color:#C9CDD4">{c.ui.back_to_list}</a></p>
+      <h1 style="max-width:900px">{post.title}</h1>
+      <p><time datetime={post.date}>{formatDate(lang, post.date)}</time></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap"><article class="article"><Content /></article></div>
+  </section>
+</Base>
